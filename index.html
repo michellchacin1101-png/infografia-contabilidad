@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario de Contabilidad Básica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 25px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px 0;
+            background: linear-gradient(90deg, #1a3a8f 0%, #2d5cc2 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .equation-container {
+            background-color: #f0f8ff;
+            border: 3px solid #1a3a8f;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(26, 58, 143, 0.1);
+        }
+        
+        .equation {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1a3a8f;
+            margin: 10px 0;
+        }
+        
+        .equation-description {
+            font-style: italic;
+            color: #555;
+            margin-top: 10px;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card p {
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 12px;
+        }
+        
+        .examples {
+            background-color: #f9f9f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 3px solid #ccc;
+        }
+        
+        .examples strong {
+            color: #1a3a8f;
+        }
+        
+        .assets-card { border-color: #2ecc71; }
+        .liabilities-card { border-color: #e74c3c; }
+        .capital-card { border-color: #3498db; }
+        .income-card { border-color: #f39c12; }
+        .costs-card { border-color: #9b59b6; }
+        .expenses-card { border-color: #e67e22; }
+        
+        .double-entry-section {
+            background: linear-gradient(135deg, #1a3a8f 0%, #2d5cc2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .double-entry-section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+        }
+        
+        .debit-credit-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .debit-box, .credit-box {
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 280px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .debit-box h3 { color: #e74c3c; }
+        .credit-box h3 { color: #2ecc71; }
+        
+        .debit-box { border-top: 5px solid #e74c3c; }
+        .credit-box { border-top: 5px solid #2ecc71; }
+        
+        .increase-list, .decrease-list {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+        
+        .increase-list li, .decrease-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .increase-list li:before {
+            content: "↑";
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .decrease-list li:before {
+            content: "↓";
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .financial-statements {
+            margin: 40px 0;
+        }
+        
+        .financial-statements h2 {
+            text-align: center;
+            color: #1a3a8f;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+        
+        .statement-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        
+        .statement-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #9b59b6;
+        }
+        
+        .statement-card h3 {
+            color: #1a3a8f;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .cycle-section {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            border-left: 5px solid #3498db;
+        }
+        
+        .cycle-section h2 {
+            color: #1a3a8f;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cycle-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .step {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        .icon {
+            font-size: 1.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .debit-credit-container {
+                flex-direction: column;
+            }
+            
+            .statement-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cycle-steps {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .equation {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-book icon"></i> Glosario de Contabilidad Básica</h1>
+            <p class="subtitle">Conceptos fundamentales para entender las finanzas de cualquier negocio</p>
+        </header>
+        
+        <div class="equation-container">
+            <h2>ECUACIÓN CONTABLE FUNDAMENTAL</h2>
+            <div class="equation">ACTIVOS = PASIVOS + CAPITAL</div>
+            <p class="equation-description">El equilibrio esencial de la contabilidad</p>
+        </div>
+        
+        <h2 style="text-align: center; color: #1a3a8f; margin: 30px 0;">ELEMENTOS DE LA ECUACIÓN CONTABLE</h2>
+        
+        <div class="grid-container">
+            <div class="card assets-card">
+                <h3><i class="fas fa-chart-line icon"></i> ACTIVOS</h3>
+                <p>Recursos económicos que posee la empresa y que generarán un beneficio futuro.</p>
+                <div class="examples">
+                    <strong>Ejemplos:</strong> Efectivo, Inventario, Maquinaria, Cuentas por Cobrar.
+                </div>
+            </div>
+            
+            <div class="card liabilities-card">
+                <h3><i class="fas fa-hand-holding-usd icon"></i> PASIVOS</h3>
+                <p>Deudas y obligaciones de la empresa con terceros que deberán pagarse en el futuro.</p>
+                <div class="examples">
+                    <strong>Ejemplos:</strong> Préstamos bancarios, Cuentas por Pagar, Hipotecas.
+                </div>
+            </div>
+            
+            <div class="card capital-card">
+                <h3><i class="fas fa-balance-scale icon"></i> CAPITAL</h3>
+                <p>El valor residual que pertenece a los dueños. Es la diferencia entre Activos y Pasivos.</p>
+                <div class="examples">
+                    <strong>También conocido como:</strong> Capital Contable o Patrimonio Neto.
+                </div>
+            </div>
+            
+            <div class="card income-card">
+                <h3><i class="fas fa-money-bill-wave icon"></i> INGRESOS</h3>
+                <p>Entradas de recursos económicos por la venta de bienes o servicios de la actividad principal.</p>
+                <div class="examples">
+                    <strong>Efecto:</strong> Aumentan el Capital.
+                </div>
+            </div>
+            
+            <div class="card costs-card">
+                <h3><i class="fas fa-boxes icon"></i> COSTOS</h3>
+                <p>Inversión directa en los productos o servicios que se venden. Están vinculados a la producción.</p>
+                <div class="examples">
+                    <strong>Ejemplo:</strong> Compra de materia prima para fabricar un producto.
+                </div>
+            </div>
+            
+            <div class="card expenses-card">
+                <h3><i class="fas fa-receipt icon"></i> GASTOS</h3>
+                <p>Recursos consumidos en las operaciones generales para generar ingresos.</p>
+                <div class="examples">
+                    <strong>Ejemplos:</strong> Salarios administrativos, Alquiler de oficina, Servicios públicos.
+                </div>
+                <p><strong>Efecto:</strong> Disminuyen el Capital.</p>
+            </div>
+        </div>
+        
+        <div class="double-entry-section">
+            <h2><i class="fas fa-exchange-alt icon"></i> CONTABILIDAD POR PARTIDA DOBLE</h2>
+            <p style="text-align: center; margin-bottom: 20px; font-size: 1.2rem;">Sistema donde <strong>cada transacción afecta al menos dos cuentas</strong> y la ecuación siempre se mantiene en equilibrio.</p>
+            
+            <div class="debit-credit-container">
+                <div class="debit-box">
+                    <h3><i class="fas fa-arrow-left icon"></i> DÉBITO (Cargo)</h3>
+                    <p>Registro en el lado izquierdo del asiento contable.</p>
+                    
+                    <h4>AUMENTA:</h4>
+                    <ul class="increase-list">
+                        <li>Activos</li>
+                        <li>Gastos</li>
+                    </ul>
+                    
+                    <h4>DISMINUYE:</h4>
+                    <ul class="decrease-list">
+                        <li>Pasivos</li>
+                        <li>Capital</li>
+                        <li>Ingresos</li>
+                    </ul>
+                </div>
+                
+                <div class="credit-box">
+                    <h3><i class="fas fa-arrow-right icon"></i> CRÉDITO (Abono)</h3>
+                    <p>Registro en el lado derecho del asiento contable.</p>
+                    
+                    <h4>AUMENTA:</h4>
+                    <ul class="increase-list">
+                        <li>Pasivos</li>
+                        <li>Capital</li>
+                        <li>Ingresos</li>
+                    </ul>
+                    
+                    <h4>DISMINUYE:</h4>
+                    <ul class="decrease-list">
+                        <li>Activos</li>
+                        <li>Gastos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="financial-statements">
+            <h2><i class="fas fa-file-invoice-dollar icon"></i> ESTADOS FINANCIEROS PRINCIPALES</h2>
+            
+            <div class="statement-cards">
+                <div class="statement-card">
+                    <h3><i class="fas fa-camera icon"></i> BALANCE GENERAL</h3>
+                    <p><strong>También llamado:</strong> Estado de Situación Financiera</p>
+                    <p><strong>Es:</strong> Una fotografía financiera de la empresa <strong>en una fecha específica</strong>.</p>
+                    <div class="examples" style="margin-top: 15px;">
+                        <strong>Muestra:</strong> ACTIVOS, PASIVOS y CAPITAL
+                    </div>
+                </div>
+                
+                <div class="statement-card">
+                    <h3><i class="fas fa-chart-bar icon"></i> ESTADO DE RESULTADOS</h3>
+                    <p><strong>También llamado:</strong> Estado de Pérdidas y Ganancias</p>
+                    <p><strong>Es:</strong> Una película del desempeño de la empresa <strong>durante un período</strong>.</p>
+                    <div class="examples" style="margin-top: 15px;">
+                        <strong>Fórmula:</strong><br>
+                        INGRESOS - (COSTOS + GASTOS) = Utilidad o Pérdida Neta
+                    </div>
+                </div>
+                
+                <div class="statement-card">
+                    <h3><i class="fas fa-clipboard-check icon"></i> BALANCE DE PRUEBA</h3>
+                    <p><strong>Es:</strong> Una lista de todos los saldos de las cuentas del <strong>Mayor General</strong>.</p>
+                    <p><strong>Propósito:</strong> Verificar la igualdad de Débitos y Créditos antes de preparar estados financieros.</p>
+                    <div class="examples" style="margin-top: 15px;">
+                        <strong>Verifica:</strong> Que el total de Débitos = total de Créditos
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid-container" style="margin-top: 40px;">
+            <div class="card">
+                <h3><i class="fas fa-calendar-alt icon"></i> PERIODO CONTABLE</h3>
+                <p>Espacio de tiempo para el cual se reporta la información financiera.</p>
+                <div class="examples">
+                    <strong>Comúnmente:</strong> 1 mes, 1 trimestre o 1 año.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-book icon"></i> DIARIO GENERAL</h3>
+                <p>Libro o registro <strong>cronológico</strong> donde se anotan todas las transacciones por primera vez (con Débitos y Créditos).</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-folder-open icon"></i> MAYOR GENERAL</h3>
+                <p>Conjunto de <strong>todas las cuentas</strong> de la empresa. Es el desglose del Diario, cuenta por cuenta.</p>
+            </div>
+        </div>
+        
+        <div class="cycle-section">
+            <h2><i class="fas fa-sync-alt icon"></i> CICLO CONTABLE</h2>
+            <p>Proceso contable completo que se repite cada período:</p>
+            
+            <div class="cycle-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p><strong>Registro</strong> en el Diario</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p><strong>Pase</strong> al Mayor</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p><strong>Balance</strong> de Prueba</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <p><strong>Ajustes</strong></p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <p><strong>Elaboración</strong> de Estados Financieros</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <p><strong>Cierre</strong> de cuentas temporales</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" style="max-width: 600px; margin: 30px auto; text-align: center;">
+            <h3><i class="fas fa-user-tie icon"></i> C.P.A. (Contador Público Autorizado)</h3>
+            <p>Profesional certificado para auditar, revisar y dar fe pública de los estados financieros de una empresa.</p>
+            <div class="examples">
+                <strong>Funciones:</strong> Auditoría, asesoría fiscal, consultoría financiera.
+            </div>
+        </div>
+        
+        <footer>
+            <p>Infografía creada como recurso educativo de contabilidad básica</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #888;">
+                Para usar: Copia este código en un archivo .html o súbelo a CodePen/GitHub para obtener un URL público
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
